@@ -5,167 +5,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Güloğlu Konağı | Yöresel Lezzetler</title>
-
 <style>
 :root{
- --krem:#f8f0df;
- --kahve:#382419;
- --altin:#c49a52;
- --kart:#fffaf0;
+ --krem:#f8f0df;--kahve:#382419;
+ --altin:#c49a52;--kart:#fffaf0;
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--krem);
- color:var(--kahve);
- font-family:Arial,sans-serif;
-}
+body{margin:0;background:var(--krem);color:var(--kahve);font-family:Arial,sans-serif}
 header{
  background:linear-gradient(120deg,#24150f,#65432b);
- color:white;
- text-align:center;
- padding:55px 15px 35px;
+ color:white;text-align:center;padding:45px 15px 30px
 }
-header h1{
- font-family:Georgia,serif;
- font-size:42px;
- margin:0 0 12px;
-}
+header h1{font-family:Georgia,serif;font-size:40px;margin:0 0 10px}
 header p{color:#f0d9ad}
 nav{
- background:var(--kahve);
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
- padding:14px;
- position:sticky;
- top:0;
- z-index:5;
+ background:var(--kahve);display:flex;justify-content:center;
+ flex-wrap:wrap;gap:8px;padding:14px;position:sticky;top:0;z-index:5
 }
-nav a{
- color:white;
- text-decoration:none;
- padding:9px 12px;
- border-radius:5px;
-}
+nav a{color:white;text-decoration:none;padding:10px 13px;border-radius:6px}
 nav a:hover{background:var(--altin);color:#24150f}
-.intro{text-align:center;padding:25px 15px}
-
-.search-area{
- max-width:750px;
- margin:10px auto 30px;
- padding:0 15px;
- text-align:center;
+.intro{text-align:center;padding:20px 15px}
+.search-area{max-width:750px;margin:10px auto 25px;padding:0 15px;text-align:center}
+.search-area input,input,select,textarea{
+ width:100%;padding:12px;margin:7px 0 13px;
+ border:1px solid #cbb99d;border-radius:7px;font-size:15px
 }
-.search-area h2{
- font-family:Georgia,serif;
-}
-.search-area input{
- width:100%;
- padding:16px;
- border:2px solid var(--altin);
- border-radius:10px;
- font-size:16px;
- background:var(--kart);
- outline:none;
-}
-.search-area input:focus{
- border-color:var(--kahve);
- box-shadow:0 0 8px #c49a5260;
-}
-#aramaDurumu{
- margin-top:12px;
- color:#765d4b;
- font-weight:bold;
-}
-.menu{
- padding:25px 5%;
- max-width:1250px;
- margin:auto;
-}
-.menu h2{
- text-align:center;
- font-family:Georgia,serif;
- font-size:30px;
- border-bottom:2px solid var(--altin);
- padding-bottom:12px;
-}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-.card{
- background:var(--kart);
- border-radius:12px;
- overflow:hidden;
- box-shadow:0 3px 12px #00000012;
-}
-.card img{
- width:100%;
- height:175px;
- object-fit:cover;
- background:#e9ddc8;
-}
+.search-area input{border:2px solid var(--altin);background:var(--kart);padding:16px}
+#aramaDurumu{text-align:center;font-weight:bold;color:#765d4b}
+.menu{padding:25px 5%;max-width:1250px;margin:auto}
+.menu h2{text-align:center;font-family:Georgia,serif;font-size:30px;border-bottom:2px solid var(--altin);padding-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--kart);border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #00000012;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 6px 18px #0002}
+.card img{width:100%;height:175px;object-fit:cover;background:#e9ddc8}
 .card-content{padding:15px}
 .card h3{margin:0 0 8px}
 .card p{color:#765d4b;line-height:1.5}
-.price{
- font-weight:bold;
- color:#93651e;
- font-size:19px;
-}
-.admin{
- max-width:850px;
- margin:35px auto;
- padding:22px;
- background:var(--kart);
- border-radius:12px;
-}
-input,select,textarea{
- width:100%;
- padding:11px;
- margin:7px 0 13px;
- border:1px solid #cbb99d;
- border-radius:6px;
- font-size:15px;
-}
-button{
- background:var(--kahve);
- color:white;
- border:0;
- padding:11px 16px;
- border-radius:6px;
- cursor:pointer;
- margin:4px;
-}
+.price{font-weight:bold;color:#93651e;font-size:19px}
+.admin{max-width:850px;margin:35px auto;padding:22px;background:var(--kart);border-radius:12px}
+button{background:var(--kahve);color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer;margin:4px}
 button:hover{background:#76502e}
 .hidden{display:none!important}
-.yoneticikart{
- border-bottom:1px solid #ddd;
- padding:12px 0;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- flex-wrap:wrap;
-}
+.yoneticikart{border-bottom:1px solid #ddd;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 #durum{font-weight:bold;margin-top:12px}
-footer{
- background:var(--kahve);
- color:white;
- text-align:center;
- padding:25px;
- margin-top:40px;
+footer{background:var(--kahve);color:white;text-align:center;padding:25px;margin-top:40px}
+
+/* Ürün detay penceresi */
+.modal{
+ display:none;position:fixed;inset:0;background:#0009;
+ z-index:20;align-items:center;justify-content:center;padding:15px
 }
+.modal.aktif{display:flex}
+.modal-icerik{
+ background:var(--kart);width:100%;max-width:520px;
+ max-height:90vh;overflow:auto;border-radius:15px;
+ padding:20px;position:relative;text-align:left
+}
+.modal-icerik img{width:100%;max-height:280px;object-fit:cover;border-radius:10px}
+.modal-icerik h2{margin-bottom:8px}
+.modal-icerik p{line-height:1.6;color:#765d4b}
+.kapat{position:absolute;right:12px;top:10px;font-size:22px;border-radius:50%;padding:5px 12px}
+.detay-baslik{font-weight:bold;color:#93651e;margin-top:18px}
 @media(max-width:600px){
  header h1{font-size:32px}
  .menu{padding:15px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -179,6 +85,7 @@ footer{
  <a href="#sicak">Sıcak İçecekler</a>
  <a href="#soguk">Soğuk İçecekler</a>
  <a href="#yonetici">Yönetici</a>
+ <a href="oyun.html">🎮 Oyun</a>
 </nav>
 
 <div class="intro">
@@ -186,17 +93,11 @@ footer{
  <p>Türkiye'nin dört bir yanından seçilmiş yöresel lezzetler.</p>
 </div>
 
-<!-- ARAMA KUTUSU -->
 <div class="search-area">
  <h2>Menümüzde Ara</h2>
- <input
-  id="arama"
-  type="search"
-  placeholder="Yemek, tatlı, içecek veya il ara..."
-  autocomplete="off"
- >
- <div id="aramaDurumu"></div>
+ <input id="arama" type="search" placeholder="Yemek, tatlı, içecek veya il ara..." autocomplete="off">
 </div>
+<div id="aramaDurumu"></div>
 
 <section class="menu" id="yemekler">
  <h2>Yemeklerimiz</h2>
@@ -218,26 +119,39 @@ footer{
  <div class="cards" id="sogukListesi"></div>
 </section>
 
+<!-- Ürün detay penceresi -->
+<div class="modal" id="urunModal" onclick="modalDisiKapat(event)">
+ <div class="modal-icerik">
+  <button class="kapat" onclick="modalKapat()">✕</button>
+  <img id="detayFoto" src="" alt="Ürün fotoğrafı">
+  <h2 id="detayAdi"></h2>
+  <p id="detayIl"></p>
+  <div class="detay-baslik">Ürün Hakkında</div>
+  <p id="detayAciklama"></p>
+  <div class="detay-baslik">Malzemeler</div>
+  <p id="detayMalzemeler"></p>
+  <div class="price" id="detayFiyat"></div>
+ </div>
+</div>
+
 <section class="admin" id="yonetici">
  <h2>Yönetici Paneli</h2>
-
  <div id="girisBolumu">
   <p>Yönetici hesabınızla giriş yapın.</p>
   <label>E-posta</label>
   <input id="email" type="email" placeholder="E-posta adresi">
   <label>Şifre</label>
   <input id="sifre" type="password" placeholder="Şifreniz">
-  <button id="girisButonu" onclick="giris()">Giriş Yap</button>
+  <button onclick="giris()">Giriş Yap</button>
  </div>
 
  <div id="panel" class="hidden">
   <h3>Ürün Yönetimi</h3>
-
   <label>Ürün adı</label>
   <input id="urunAdi" placeholder="Örn. Adana kebabı">
 
   <label>İl</label>
-  <input id="il" placeholder="Örn. Adana (Tatlı ve içeceklerde boş bırakılabilir)">
+  <input id="il" placeholder="Örn. Adana">
 
   <label>Kategori</label>
   <select id="kategori">
@@ -248,10 +162,13 @@ footer{
   </select>
 
   <label>Fiyat (TL)</label>
-  <input id="fiyat" type="number" min="0" step="0.01" placeholder="Örn. 350">
+  <input id="fiyat" type="number" min="0" step="0.01">
 
-  <label>Açıklama</label>
+  <label>Kısa açıklama</label>
   <textarea id="aciklama" rows="3" placeholder="Ürün hakkında kısa bilgi"></textarea>
+
+  <label>Malzemeler</label>
+  <textarea id="malzemeler" rows="3" placeholder="Örn. Et, soğan, domates, baharat..."></textarea>
 
   <label>Ürün fotoğrafı</label>
   <input id="fotograf" type="file" accept="image/*">
@@ -261,7 +178,6 @@ footer{
   <button onclick="cikis()">Çıkış Yap</button>
 
   <p id="durum"></p>
-
   <h3>Mevcut Ürünler</h3>
   <div id="yoneticiListe"></div>
  </div>
@@ -278,32 +194,24 @@ import {createClient} from
 
 const SUPABASE_URL='https://nmkzkcevhurhecibnqvl.supabase.co';
 const SUPABASE_KEY='sb_publishable_jfeb-b6NzFidC0MDVcY3Wg_EuZK7189';
-
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let urunler=[];
 let kullanici=null;
 let duzenlenenId=null;
-
 const el=id=>document.getElementById(id);
+const metin=v=>v??'';
 
-function metin(deger){
- return deger??'';
-}
-
-// Türkçe karakterleri arama için düzenler
-function araDuzenle(deger){
- return String(deger??'')
-  .toLocaleLowerCase('tr-TR')
-  .replace(/ı/g,'i')
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g,'')
-  .trim();
+function araDuzenle(v){
+ return String(v??'').toLocaleLowerCase('tr-TR')
+ .replace(/ı/g,'i').normalize('NFD')
+ .replace(/[\u0300-\u036f]/g,'').trim();
 }
 
 function kartOlustur(u){
  const kart=document.createElement('article');
  kart.className='card';
+ kart.onclick=()=>urunDetay(u.id);
 
  if(u.photo_url){
   const img=document.createElement('img');
@@ -339,7 +247,36 @@ function kartOlustur(u){
  return kart;
 }
 
-// Ürünleri arama sonucuna göre gösterir
+function urunDetay(id){
+ const u=urunler.find(x=>x.id===id);
+ if(!u)return;
+
+ el('detayAdi').textContent=metin(u.name);
+ el('detayIl').textContent=u.province||'';
+ el('detayAciklama').textContent=u.description||'Açıklama henüz eklenmemiş.';
+ el('detayMalzemeler').textContent=u.ingredients||'Malzeme bilgisi henüz eklenmemiş.';
+ el('detayFiyat').textContent=Number(u.price).toLocaleString('tr-TR')+' TL';
+
+ const foto=el('detayFoto');
+ if(u.photo_url){
+  foto.src=u.photo_url;
+  foto.style.display='block';
+ }else{
+  foto.removeAttribute('src');
+  foto.style.display='none';
+ }
+ el('urunModal').classList.add('aktif');
+}
+
+function modalKapat(){
+ el('urunModal').classList.remove('aktif');
+}
+function modalDisiKapat(event){
+ if(event.target===el('urunModal'))modalKapat();
+}
+window.modalKapat=modalKapat;
+window.modalDisiKapat=modalDisiKapat;
+
 function goster(){
  const hedefler={
   'Yemek':{liste:'yemekListesi',bolum:'yemekler'},
@@ -348,20 +285,13 @@ function goster(){
   'Soğuk İçecek':{liste:'sogukListesi',bolum:'soguk'}
  };
 
- Object.values(hedefler).forEach(h=>{
-  el(h.liste).replaceChildren();
- });
+ Object.values(hedefler).forEach(h=>el(h.liste).replaceChildren());
 
  const aramaMetni=araDuzenle(el('arama').value);
-
  const filtrelenmis=urunler.filter(u=>{
   const aranacak=araDuzenle([
-   u.name,
-   u.province,
-   u.description,
-   u.category
+   u.name,u.province,u.description,u.ingredients,u.category
   ].join(' '));
-
   return aranacak.includes(aramaMetni);
  });
 
@@ -370,74 +300,47 @@ function goster(){
   el(hedef.liste).appendChild(kartOlustur(u));
  });
 
- // İçinde sonuç olmayan bölümleri gizler
  Object.values(hedefler).forEach(h=>{
-  const bolum=el(h.bolum);
-  const liste=el(h.liste);
-  bolum.style.display=liste.children.length?'block':'none';
+  el(h.bolum).style.display=
+   el(h.liste).children.length?'block':'none';
  });
 
- if(aramaMetni){
-  if(filtrelenmis.length===0){
-   el('aramaDurumu').textContent='Aradığınız ürün bulunamadı.';
-  }else{
-   el('aramaDurumu').textContent=
-    filtrelenmis.length+' ürün bulundu.';
-  }
- }else{
-  el('aramaDurumu').textContent='';
- }
+ el('aramaDurumu').textContent=aramaMetni?
+  (filtrelenmis.length?filtrelenmis.length+' ürün bulundu.':'Aradığınız ürün bulunamadı.'):'';
 }
 
 async function listele(){
- const {data,error}=await db
-  .from('menu_items')
-  .select('*')
-  .order('created_at',{ascending:false});
+ const {data,error}=await db.from('menu_items')
+  .select('*').order('created_at',{ascending:false});
 
  if(error){
   console.error(error);
   el('durum').textContent='Menü yüklenemedi: '+error.message;
   return;
  }
-
  urunler=data||[];
  goster();
-
- if(kullanici) yoneticiListele();
+ if(kullanici)yoneticiListele();
 }
 
 async function giris(){
  const email=el('email').value.trim();
  const sifre=el('sifre').value;
-
- if(!email||!sifre){
-  alert('E-posta ve şifreyi girin.');
-  return;
- }
+ if(!email||!sifre){alert('E-posta ve şifreyi girin.');return;}
 
  const {data,error}=await db.auth.signInWithPassword({
-  email,
-  password:sifre
+  email,password:sifre
  });
+ if(error){alert('Giriş yapılamadı: '+error.message);return;}
 
- if(error){
-  alert('Giriş yapılamadı: '+error.message);
-  return;
- }
-
- const {data:admin,error:adminError}=await db
-  .from('admins')
-  .select('user_id')
-  .eq('user_id',data.user.id)
-  .maybeSingle();
+ const {data:admin,error:adminError}=await db.from('admins')
+  .select('user_id').eq('user_id',data.user.id).maybeSingle();
 
  if(adminError||!admin){
   await db.auth.signOut();
   alert('Bu hesap yönetici yetkisine sahip değil.');
   return;
  }
-
  kullanici=data.user;
  panelAc();
 }
@@ -462,15 +365,13 @@ function formTemizle(){
  el('kategori').value='Yemek';
  el('fiyat').value='';
  el('aciklama').value='';
+ el('malzemeler').value='';
  el('fotograf').value='';
  el('durum').textContent='';
 }
 
 async function kaydet(){
- if(!kullanici){
-  alert('Önce yönetici girişi yapın.');
-  return;
- }
+ if(!kullanici){alert('Önce yönetici girişi yapın.');return;}
 
  const name=el('urunAdi').value.trim();
  const category=el('kategori').value;
@@ -491,8 +392,7 @@ async function kaydet(){
   const uzanti=dosya.name.split('.').pop().toLowerCase();
   const yol=crypto.randomUUID()+'.'+uzanti;
 
-  const {error:uploadError}=await db.storage
-   .from('menu-photos')
+  const {error:uploadError}=await db.storage.from('menu-photos')
    .upload(yol,dosya,{upsert:false});
 
   if(uploadError){
@@ -500,10 +400,7 @@ async function kaydet(){
    return;
   }
 
-  const {data:urlData}=db.storage
-   .from('menu-photos')
-   .getPublicUrl(yol);
-
+  const {data:urlData}=db.storage.from('menu-photos').getPublicUrl(yol);
   photo_url=urlData.publicUrl;
  }
 
@@ -513,15 +410,13 @@ async function kaydet(){
   category,
   price,
   description:el('aciklama').value.trim(),
+  ingredients:el('malzemeler').value.trim(),
   photo_url
  };
 
  let sonuc;
-
  if(duzenlenenId){
-  sonuc=await db.from('menu_items')
-   .update(urun)
-   .eq('id',duzenlenenId);
+  sonuc=await db.from('menu_items').update(urun).eq('id',duzenlenenId);
  }else{
   sonuc=await db.from('menu_items').insert(urun);
  }
@@ -572,6 +467,7 @@ function urunDuzenle(id){
  el('kategori').value=u.category;
  el('fiyat').value=u.price;
  el('aciklama').value=u.description||'';
+ el('malzemeler').value=u.ingredients||'';
  el('fotograf').value='';
  el('durum').textContent='Düzenleme modundasınız. Yeni fotoğraf seçmezseniz mevcut fotoğraf korunur.';
  el('urunAdi').focus();
@@ -579,14 +475,8 @@ function urunDuzenle(id){
 
 async function urunSil(id){
  if(!confirm('Bu ürünü silmek istediğinize emin misiniz?'))return;
-
  const {error}=await db.from('menu_items').delete().eq('id',id);
-
- if(error){
-  alert('Silinemedi: '+error.message);
-  return;
- }
-
+ if(error){alert('Silinemedi: '+error.message);return;}
  if(duzenlenenId===id)formTemizle();
  await listele();
 }
@@ -598,17 +488,12 @@ window.formTemizle=formTemizle;
 window.urunDuzenle=urunDuzenle;
 window.urunSil=urunSil;
 
-// Yazdıkça otomatik arama yapar
 el('arama').addEventListener('input',goster);
 
 const {data:{session}}=await db.auth.getSession();
-
 if(session){
  const {data:admin}=await db.from('admins')
-  .select('user_id')
-  .eq('user_id',session.user.id)
-  .maybeSingle();
-
+  .select('user_id').eq('user_id',session.user.id).maybeSingle();
  if(admin){
   kullanici=session.user;
   panelAc();
@@ -620,6 +505,5 @@ if(session){
  await listele();
 }
 </script>
-
 </body>
 </html>
