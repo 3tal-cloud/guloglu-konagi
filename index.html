@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güloğlu Konağı</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f1e5;color:#4a2d1c;font-family:Georgia,serif}
+header{text-align:center;padding:85px 15px;background:linear-gradient(#28180a99,#28180a99),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400') center/cover;color:#f5d99a}
+header h1{font-size:42px}
+nav{text-align:center;padding:18px;background:#fffaf1;position:sticky;top:0}
+nav a{color:#704629;text-decoration:none;margin:10px;font-weight:bold}
+.hero{text-align:center;padding:45px 15px;background:#ead9bd}
+button{background:#704629;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer}
+.menu{text-align:center;padding:25px 15px}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.card{background:white;width:260px;padding:15px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card img{width:100%;height:165px;object-fit:cover;border-radius:8px}
+.price{font-weight:bold;color:#94642c}
+#admin{display:none;background:#fffaf1;padding:25px;max-width:550px;margin:30px auto;border-radius:12px}
+input,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #cbb99e;border-radius:6px}
+footer{text-align:center;background:#4a2d1c;color:#f5d99a;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Güloğlu Konağı</h1>
+<p>Türkiye'nin 81 ilinden eşsiz lezzetler</p>
+</header>
+
+<nav>
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#menu">Menümüz</a>
+<a href="#icecek">İçecekler</a>
+<a href="#admin" onclick="panelAc(event)">Yönetici</a>
+</nav>
+
+<section class="hero" id="anasayfa">
+<h2>Lezzetin ve Geleneklerin Buluşma Noktası</h2>
+<p>Her şehirden ayrı bir lezzet, her tabakta ayrı bir hikâye.</p>
+<button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menüyü Keşfet</button>
+</section>
+
+<section class="menu" id="menu">
+<h2>Yöresel Lezzetlerimiz</h2>
+<div class="cards" id="yemekler"></div>
+</section>
+
+<section class="menu" id="icecek">
+<h2>İçeceklerimiz</h2>
+<div class="cards" id="icecekler"></div>
+</section>
+
+<section id="admin">
+<h2>Yönetici Paneli</h2>
+<div id="giris">
+<p>Yönetici giriş ekranı</p>
+<input id="sifre" type="password" placeholder="Yönetici şifresi">
+<button onclick="girisYap()">Giriş Yap</button>
+</div>
+
+<div id="yonetim" style="display:none">
+<h3>Yeni ürün ekle</h3>
+<input id="ad" placeholder="Yemek veya içecek adı">
+<select id="sehir">
+<option value="">Şehir seç</option>
+<option>Adana</option><option>Adıyaman</option><option>Afyonkarahisar</option>
+<option>Ağrı</option><option>Amasya</option><option>Ankara</option>
+<option>Antalya</option><option>Artvin</option><option>Aydın</option>
+<option>Balıkesir</option><option>Bilecik</option><option>Bingöl</option>
+<option>Bitlis</option><option>Bolu</option><option>Burdur</option>
+<option>Bursa</option><option>Çanakkale</option><option>Çankırı</option>
+<option>Çorum</option><option>Denizli</option><option>Diyarbakır</option>
+<option>Edirne</option><option>Elazığ</option><option>Erzincan</option>
+<option>Erzurum</option><option>Eskişehir</option><option>Gaziantep</option>
+<option>Giresun</option><option>Gümüşhane</option><option>Hakkari</option>
+<option>Hatay</option><option>Isparta</option><option>Mersin</option>
+<option>İstanbul</option><option>İzmir</option><option>Kars</option>
+<option>Kastamonu</option><option>Kayseri</option><option>Kırklareli</option>
+<option>Kırşehir</option><option>Kocaeli</option><option>Konya</option>
+<option>Kütahya</option><option>Malatya</option><option>Manisa</option>
+<option>Kahramanmaraş</option><option>Mardin</option><option>Muğla</option>
+<option>Muş</option><option>Nevşehir</option><option>Niğde</option>
+<option>Ordu</option><option>Rize</option><option>Sakarya</option>
+<option>Samsun</option><option>Siirt</option><option>Sinop</option>
+<option>Sivas</option><option>Tekirdağ</option><option>Tokat</option>
+<option>Trabzon</option><option>Tunceli</option><option>Şanlıurfa</option>
+<option>Uşak</option><option>Van</option><option>Yozgat</option>
+<option>Zonguldak</option><option>Aksaray</option><option>Bayburt</option>
+<option>Karaman</option><option>Kırıkkale</option><option>Batman</option>
+<option>Şırnak</option><option>Bartın</option><option>Ardahan</option>
+<option>Iğdır</option><option>Yalova</option><option>Karabük</option>
+<option>Kilis</option><option>Osmaniye</option><option>Düzce</option>
+</select>
+<select id="kategori">
+<option value="Yemek">Yemek</option>
+<option value="Tatlı">Tatlı</option>
+<option value="İçecek">İçecek</option>
+</select>
+<input id="fiyat" type="number" min="0" placeholder="Fiyat (TL)">
+<input id="foto" type="file" accept="image/*">
+<input id="aciklama" placeholder="Kısa açıklama">
+<button onclick="urunEkle()">Ürünü Ekle</button>
+<h3>Eklediğin ürünler</h3>
+<div id="liste"></div>
+</div>
+</section>
+
+<footer><h2>Afiyet Olsun!</h2><p>Güloğlu Konağı © 2026</p></footer>
+
+<script>
+let urunler=[];
+let resimler={};
+
+function panelAc(e){
+ e.preventDefault();
+ document.getElementById('admin').style.display='block';
+ document.getElementById('admin').scrollIntoView({behavior:'smooth'});
+}
+
+function girisYap(){
+ alert("Bu yalnızca tasarım denemesidir. Gerçek giriş güvenliği henüz kurulmadı.");
+ document.getElementById('giris').style.display='none';
+ document.getElementById('yonetim').style.display='block';
+}
+
+function urunEkle(){
+ let ad=document.getElementById('ad').value.trim();
+ let sehir=document.getElementById('sehir').value;
+ let kategori=document.getElementById('kategori').value;
+ let fiyat=document.getElementById('fiyat').value;
+ let aciklama=document.getElementById('aciklama').value;
+ let dosya=document.getElementById('foto').files[0];
+
+ if(!ad || !sehir || !fiyat || !dosya){
+  alert('Lütfen ürün adı, şehir, fiyat ve fotoğraf alanlarını doldur.');
+  return;
+ }
+
+ let okuyucu=new FileReader();
+ okuyucu.onload=function(){
+  urunler.push({ad,sehir,kategori,fiyat,aciklama,foto:okuyucu.result});
+  goster();
+  document.getElementById('ad').value='';
+  document.getElementById('fiyat').value='';
+  document.getElementById('aciklama').value='';
+  document.getElementById('foto').value='';
+ };
+ okuyucu.readAsDataURL(dosya);
+}
+
+function sil(i){
+ urunler.splice(i,1);
+ goster();
+}
+
+function goster(){
+ let yemekler=document.getElementById('yemekler');
+ let icecekler=document.getElementById('icecekler');
+ let liste=document.getElementById('liste');
+ yemekler.innerHTML='';
+ icecekler.innerHTML='';
+ liste.innerHTML='';
+
+ urunler.forEach((u,i)=>{
+  let kart=`<div class="card">
+  <img src="${u.foto}" alt="${u.ad}">
+  <h3>${u.ad}</h3><p>${u.sehir}</p>
+  <p>${u.aciklama}</p><p class="price">${Number(u.fiyat).toLocaleString('tr-TR')} TL</p>
+  </div>`;
+
+  if(u.kategori==='İçecek') icecekler.innerHTML+=kart;
+  else yemekler.innerHTML+=kart;
+
+  liste.innerHTML+=`<p>${u.ad} - ${u.fiyat} TL <button onclick="sil(${i})">Sil</button></p>`;
+ });
+}
+</script>
+</body>
+</html>
