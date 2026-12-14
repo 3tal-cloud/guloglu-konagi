@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Güloğlu Konağı | Yöresel Lezzetler</title>
+
 <style>
 :root{
  --krem:#f8f0df;
@@ -25,7 +26,11 @@ header{
  text-align:center;
  padding:55px 15px 35px;
 }
-header h1{font-family:Georgia,serif;font-size:42px;margin:0 0 12px}
+header h1{
+ font-family:Georgia,serif;
+ font-size:42px;
+ margin:0 0 12px;
+}
 header p{color:#f0d9ad}
 nav{
  background:var(--kahve);
@@ -46,7 +51,39 @@ nav a{
 }
 nav a:hover{background:var(--altin);color:#24150f}
 .intro{text-align:center;padding:25px 15px}
-.menu{padding:25px 5%;max-width:1250px;margin:auto}
+
+.search-area{
+ max-width:750px;
+ margin:10px auto 30px;
+ padding:0 15px;
+ text-align:center;
+}
+.search-area h2{
+ font-family:Georgia,serif;
+}
+.search-area input{
+ width:100%;
+ padding:16px;
+ border:2px solid var(--altin);
+ border-radius:10px;
+ font-size:16px;
+ background:var(--kart);
+ outline:none;
+}
+.search-area input:focus{
+ border-color:var(--kahve);
+ box-shadow:0 0 8px #c49a5260;
+}
+#aramaDurumu{
+ margin-top:12px;
+ color:#765d4b;
+ font-weight:bold;
+}
+.menu{
+ padding:25px 5%;
+ max-width:1250px;
+ margin:auto;
+}
 .menu h2{
  text-align:center;
  font-family:Georgia,serif;
@@ -74,7 +111,11 @@ nav a:hover{background:var(--altin);color:#24150f}
 .card-content{padding:15px}
 .card h3{margin:0 0 8px}
 .card p{color:#765d4b;line-height:1.5}
-.price{font-weight:bold;color:#93651e;font-size:19px}
+.price{
+ font-weight:bold;
+ color:#93651e;
+ font-size:19px;
+}
 .admin{
  max-width:850px;
  margin:35px auto;
@@ -124,6 +165,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -132,7 +174,7 @@ footer{
 </header>
 
 <nav>
- <a href="#yemekler">Yöresel Yemekler</a>
+ <a href="#yemekler">Yemekler</a>
  <a href="#tatlilar">Tatlılarımız</a>
  <a href="#sicak">Sıcak İçecekler</a>
  <a href="#soguk">Soğuk İçecekler</a>
@@ -144,8 +186,20 @@ footer{
  <p>Türkiye'nin dört bir yanından seçilmiş yöresel lezzetler.</p>
 </div>
 
+<!-- ARAMA KUTUSU -->
+<div class="search-area">
+ <h2>Menümüzde Ara</h2>
+ <input
+  id="arama"
+  type="search"
+  placeholder="Yemek, tatlı, içecek veya il ara..."
+  autocomplete="off"
+ >
+ <div id="aramaDurumu"></div>
+</div>
+
 <section class="menu" id="yemekler">
- <h2>Yöresel Yemeklerimiz</h2>
+ <h2>Yemeklerimiz</h2>
  <div class="cards" id="yemekListesi"></div>
 </section>
 
@@ -187,7 +241,7 @@ footer{
 
   <label>Kategori</label>
   <select id="kategori">
-   <option value="Yemek">Yöresel Yemek</option>
+   <option value="Yemek">Yemek</option>
    <option value="Tatlı">Tatlı</option>
    <option value="Sıcak İçecek">Sıcak İçecek</option>
    <option value="Soğuk İçecek">Soğuk İçecek</option>
@@ -237,6 +291,16 @@ function metin(deger){
  return deger??'';
 }
 
+// Türkçe karakterleri arama için düzenler
+function araDuzenle(deger){
+ return String(deger??'')
+  .toLocaleLowerCase('tr-TR')
+  .replace(/ı/g,'i')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'')
+  .trim();
+}
+
 function kartOlustur(u){
  const kart=document.createElement('article');
  kart.className='card';
@@ -275,20 +339,54 @@ function kartOlustur(u){
  return kart;
 }
 
+// Ürünleri arama sonucuna göre gösterir
 function goster(){
  const hedefler={
-  'Yemek':'yemekListesi',
-  'Tatlı':'tatliListesi',
-  'Sıcak İçecek':'sicakListesi',
-  'Soğuk İçecek':'sogukListesi'
+  'Yemek':{liste:'yemekListesi',bolum:'yemekler'},
+  'Tatlı':{liste:'tatliListesi',bolum:'tatlilar'},
+  'Sıcak İçecek':{liste:'sicakListesi',bolum:'sicak'},
+  'Soğuk İçecek':{liste:'sogukListesi',bolum:'soguk'}
  };
 
- Object.values(hedefler).forEach(id=>el(id).replaceChildren());
-
- urunler.forEach(u=>{
-  const hedef=hedefler[u.category]||hedefler['Yemek'];
-  el(hedef).appendChild(kartOlustur(u));
+ Object.values(hedefler).forEach(h=>{
+  el(h.liste).replaceChildren();
  });
+
+ const aramaMetni=araDuzenle(el('arama').value);
+
+ const filtrelenmis=urunler.filter(u=>{
+  const aranacak=araDuzenle([
+   u.name,
+   u.province,
+   u.description,
+   u.category
+  ].join(' '));
+
+  return aranacak.includes(aramaMetni);
+ });
+
+ filtrelenmis.forEach(u=>{
+  const hedef=hedefler[u.category]||hedefler['Yemek'];
+  el(hedef.liste).appendChild(kartOlustur(u));
+ });
+
+ // İçinde sonuç olmayan bölümleri gizler
+ Object.values(hedefler).forEach(h=>{
+  const bolum=el(h.bolum);
+  const liste=el(h.liste);
+  bolum.style.display=liste.children.length?'block':'none';
+ });
+
+ if(aramaMetni){
+  if(filtrelenmis.length===0){
+   el('aramaDurumu').textContent='Aradığınız ürün bulunamadı.';
+  }else{
+   el('aramaDurumu').textContent=
+    filtrelenmis.length+' ürün bulundu.';
+  }
+ }else{
+  el('aramaDurumu').textContent='';
+ }
 }
 
 async function listele(){
@@ -305,6 +403,7 @@ async function listele(){
 
  urunler=data||[];
  goster();
+
  if(kullanici) yoneticiListele();
 }
 
@@ -499,6 +598,9 @@ window.formTemizle=formTemizle;
 window.urunDuzenle=urunDuzenle;
 window.urunSil=urunSil;
 
+// Yazdıkça otomatik arama yapar
+el('arama').addEventListener('input',goster);
+
 const {data:{session}}=await db.auth.getSession();
 
 if(session){
@@ -518,5 +620,6 @@ if(session){
  await listele();
 }
 </script>
+
 </body>
 </html>
