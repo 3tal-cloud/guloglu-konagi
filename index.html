@@ -3,452 +3,520 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Güloğlu Konağı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Güloğlu Konağı | Yöresel Lezzetler</title>
 <style>
+:root{
+ --krem:#f8f0df;
+ --kahve:#382419;
+ --altin:#c49a52;
+ --kart:#fffaf0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f8f1e5;color:#4a2d1c;font-family:Georgia,serif}
-header{text-align:center;padding:85px 15px;background:linear-gradient(#28180a99,#28180a99),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400') center/cover;color:#f5d99a}
-header h1{font-size:42px}
-nav{text-align:center;padding:18px;background:#fffaf1;position:sticky;top:0;z-index:2}
-nav a{color:#704629;text-decoration:none;margin:10px;font-weight:bold}
-.hero{text-align:center;padding:45px 15px;background:#ead9bd}
-button{background:#704629;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;margin:4px}
-button:disabled{opacity:.5}
-.menu{text-align:center;padding:25px 15px}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-.card{background:white;width:260px;padding:15px;border-radius:12px;box-shadow:0 3px 12px #0001}
-.card img{width:100%;height:165px;object-fit:cover;border-radius:8px}
-.price{font-weight:bold;color:#94642c}
-#admin{display:none;background:#fffaf1;padding:25px;max-width:600px;margin:30px auto;border-radius:12px}
-input,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #cbb99e;border-radius:6px}
-footer{text-align:center;background:#4a2d1c;color:#f5d99a;padding:25px}
-#durum{padding:10px;text-align:center}
-.yonetici-urun{padding:12px;border-bottom:1px solid #ddd}
+body{
+ margin:0;
+ background:var(--krem);
+ color:var(--kahve);
+ font-family:Arial,sans-serif;
+}
+header{
+ background:linear-gradient(120deg,#24150f,#65432b);
+ color:white;
+ text-align:center;
+ padding:55px 15px 35px;
+}
+header h1{font-family:Georgia,serif;font-size:42px;margin:0 0 12px}
+header p{color:#f0d9ad}
+nav{
+ background:var(--kahve);
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ padding:14px;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:9px 12px;
+ border-radius:5px;
+}
+nav a:hover{background:var(--altin);color:#24150f}
+.intro{text-align:center;padding:25px 15px}
+.menu{padding:25px 5%;max-width:1250px;margin:auto}
+.menu h2{
+ text-align:center;
+ font-family:Georgia,serif;
+ font-size:30px;
+ border-bottom:2px solid var(--altin);
+ padding-bottom:12px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.card{
+ background:var(--kart);
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #00000012;
+}
+.card img{
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ background:#e9ddc8;
+}
+.card-content{padding:15px}
+.card h3{margin:0 0 8px}
+.card p{color:#765d4b;line-height:1.5}
+.price{font-weight:bold;color:#93651e;font-size:19px}
+.admin{
+ max-width:850px;
+ margin:35px auto;
+ padding:22px;
+ background:var(--kart);
+ border-radius:12px;
+}
+input,select,textarea{
+ width:100%;
+ padding:11px;
+ margin:7px 0 13px;
+ border:1px solid #cbb99d;
+ border-radius:6px;
+ font-size:15px;
+}
+button{
+ background:var(--kahve);
+ color:white;
+ border:0;
+ padding:11px 16px;
+ border-radius:6px;
+ cursor:pointer;
+ margin:4px;
+}
+button:hover{background:#76502e}
+.hidden{display:none!important}
+.yoneticikart{
+ border-bottom:1px solid #ddd;
+ padding:12px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+#durum{font-weight:bold;margin-top:12px}
+footer{
+ background:var(--kahve);
+ color:white;
+ text-align:center;
+ padding:25px;
+ margin-top:40px;
+}
+@media(max-width:600px){
+ header h1{font-size:32px}
+ .menu{padding:15px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>Güloğlu Konağı</h1>
-<p>Türkiye'nin 81 ilinden eşsiz lezzetler</p>
+ <h1>Güloğlu Konağı</h1>
+ <p>Anadolu'nun 81 ilinden sofranıza uzanan lezzetler</p>
 </header>
 
 <nav>
-<a href="#anasayfa">Ana Sayfa</a>
-<a href="#menu">Menümüz</a>
-<a href="#icecek">İçecekler</a>
-<a href="#tatlilar">Tatlılarımız</a>
-<a href="#admin" onclick="panelAc(event)">Yönetici</a>
+ <a href="#yemekler">Yöresel Yemekler</a>
+ <a href="#tatlilar">Tatlılarımız</a>
+ <a href="#sicak">Sıcak İçecekler</a>
+ <a href="#soguk">Soğuk İçecekler</a>
+ <a href="#yonetici">Yönetici</a>
 </nav>
 
-<section class="hero" id="anasayfa">
-<h2>Lezzetin ve Geleneklerin Buluşma Noktası</h2>
-<p>Her şehirden ayrı bir lezzet, her tabakta ayrı bir hikâye.</p>
-<button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menüyü Keşfet</button>
-</section>
-
-<section class="menu" id="menu">
-<h2>Yöresel Lezzetlerimiz</h2>
-<div class="cards" id="yemekler"></div>
-</section>
-
-<section class="menu" id="icecek">
-<h2>İçeceklerimiz</h2>
-<div class="cards" id="icecekler"></div>
-</section>
- <section class="menu" id="tatlilar">
-<h2>Tatlılarımız</h2>
-<div class="cards" id="tatliListesi"></div>
-</section>
-
-<section id="admin">
-<h2>Yönetici Paneli</h2>
-
-<div id="giris">
-<p>Yalnızca yetkili yönetici giriş yapabilir.</p>
-<input id="email" type="email" placeholder="E-posta adresi">
-<input id="sifre" type="password" placeholder="Şifre">
-<button id="girisButon" onclick="girisYap()">Giriş Yap</button>
+<div class="intro">
+ <h2>Gelenekten Sofranıza</h2>
+ <p>Türkiye'nin dört bir yanından seçilmiş yöresel lezzetler.</p>
 </div>
 
-<div id="yonetim" style="display:none">
-<h3 id="formBaslik">Yeni ürün ekle</h3>
-<input id="ad" placeholder="Yemek veya içecek adı">
+<section class="menu" id="yemekler">
+ <h2>Yöresel Yemeklerimiz</h2>
+ <div class="cards" id="yemekListesi"></div>
+</section>
 
-<select id="sehir">
-<option value="">Şehir seç</option>
-</select>
+<section class="menu" id="tatlilar">
+ <h2>Tatlılarımız</h2>
+ <div class="cards" id="tatliListesi"></div>
+</section>
 
-<select id="kategori">
-<option value="Yemek">Yemek</option>
-<option value="Tatlı">Tatlı</option>
-<option value="İçecek">İçecek</option>
-</select>
+<section class="menu" id="sicak">
+ <h2>Sıcak İçecekler</h2>
+ <div class="cards" id="sicakListesi"></div>
+</section>
 
-<input id="fiyat" type="number" min="0" step="0.01" placeholder="Fiyat (TL)">
-<input id="foto" type="file" accept="image/*">
-<input id="aciklama" placeholder="Kısa açıklama">
+<section class="menu" id="soguk">
+ <h2>Soğuk İçecekler</h2>
+ <div class="cards" id="sogukListesi"></div>
+</section>
 
-<button id="kaydetButon" onclick="urunEkle()">Ürünü Ekle</button>
-<button id="vazgecButon" onclick="formSifirla()" style="display:none">Düzenlemeyi İptal Et</button>
+<section class="admin" id="yonetici">
+ <h2>Yönetici Paneli</h2>
 
-<h3>Eklediğin ürünler</h3>
-<div id="liste"></div>
-<button onclick="cikisYap()">Güvenli Çıkış</button>
-</div>
+ <div id="girisBolumu">
+  <p>Yönetici hesabınızla giriş yapın.</p>
+  <label>E-posta</label>
+  <input id="email" type="email" placeholder="E-posta adresi">
+  <label>Şifre</label>
+  <input id="sifre" type="password" placeholder="Şifreniz">
+  <button id="girisButonu" onclick="giris()">Giriş Yap</button>
+ </div>
 
-<p id="durum"></p>
+ <div id="panel" class="hidden">
+  <h3>Ürün Yönetimi</h3>
+
+  <label>Ürün adı</label>
+  <input id="urunAdi" placeholder="Örn. Adana kebabı">
+
+  <label>İl</label>
+  <input id="il" placeholder="Örn. Adana (Tatlı ve içeceklerde boş bırakılabilir)">
+
+  <label>Kategori</label>
+  <select id="kategori">
+   <option value="Yemek">Yöresel Yemek</option>
+   <option value="Tatlı">Tatlı</option>
+   <option value="Sıcak İçecek">Sıcak İçecek</option>
+   <option value="Soğuk İçecek">Soğuk İçecek</option>
+  </select>
+
+  <label>Fiyat (TL)</label>
+  <input id="fiyat" type="number" min="0" step="0.01" placeholder="Örn. 350">
+
+  <label>Açıklama</label>
+  <textarea id="aciklama" rows="3" placeholder="Ürün hakkında kısa bilgi"></textarea>
+
+  <label>Ürün fotoğrafı</label>
+  <input id="fotograf" type="file" accept="image/*">
+
+  <button onclick="kaydet()">Ürünü Kaydet</button>
+  <button onclick="formTemizle()">Yeni Ürün</button>
+  <button onclick="cikis()">Çıkış Yap</button>
+
+  <p id="durum"></p>
+
+  <h3>Mevcut Ürünler</h3>
+  <div id="yoneticiListe"></div>
+ </div>
 </section>
 
 <footer>
-<h2>Afiyet Olsun!</h2>
-<p>Güloğlu Konağı © 2026</p>
+ <h3>Güloğlu Konağı</h3>
+ <p>Anadolu'nun lezzetleri, aynı sofrada.</p>
 </footer>
 
 <script type="module">
-import { createClient } from
+import {createClient} from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://nmkzkcevhurhecibnqvl.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_jfeb-b6NzFidC0MDVcY3Wg_EuZK7189';
+const SUPABASE_URL='https://nmkzkcevhurhecibnqvl.supabase.co';
+const SUPABASE_KEY='sb_publishable_jfeb-b6NzFidC0MDVcY3Wg_EuZK7189';
 
-const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let urunler = [];
-let duzenlenenId = null;
+let urunler=[];
+let kullanici=null;
+let duzenlenenId=null;
 
-const sehirler = [
-'Adana','Adıyaman','Afyonkarahisar','Ağrı','Amasya',
-'Ankara','Antalya','Artvin','Aydın','Balıkesir',
-'Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa',
-'Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır',
-'Edirne','Elazığ','Erzincan','Erzurum','Eskişehir',
-'Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay',
-'Isparta','Mersin','İstanbul','İzmir','Kars',
-'Kastamonu','Kayseri','Kırklareli','Kırşehir','Kocaeli',
-'Konya','Kütahya','Malatya','Manisa','Kahramanmaraş',
-'Mardin','Muğla','Muş','Nevşehir','Niğde','Ordu',
-'Rize','Sakarya','Samsun','Siirt','Sinop','Sivas',
-'Tekirdağ','Tokat','Trabzon','Tunceli','Şanlıurfa',
-'Uşak','Van','Yozgat','Zonguldak','Aksaray','Bayburt',
-'Karaman','Kırıkkale','Batman','Şırnak','Bartın',
-'Ardahan','Iğdır','Yalova','Karabük','Kilis',
-'Osmaniye','Düzce'
-];
+const el=id=>document.getElementById(id);
 
-const sehirSec = document.getElementById('sehir');
-
-sehirler.forEach(sehir => {
- const option = document.createElement('option');
- option.value = sehir;
- option.textContent = sehir;
- sehirSec.appendChild(option);
-});
-
-function durum(mesaj){
- document.getElementById('durum').textContent = mesaj;
-}
-
-window.panelAc = function(e){
- e.preventDefault();
- document.getElementById('admin').style.display = 'block';
- document.getElementById('admin').scrollIntoView({behavior:'smooth'});
-};
-
-async function adminKontrol(){
- const {data:{user}} = await db.auth.getUser();
-
- if(!user) return false;
-
- const {data,error} = await db
- .from('admins')
- .select('user_id')
- .eq('user_id',user.id)
- .maybeSingle();
-
- if(error) throw error;
- return !!data;
-}
-
-async function panelDurumu(){
- try{
-  const {data:{session}} = await db.auth.getSession();
-
-  if(session && await adminKontrol()){
-   document.getElementById('giris').style.display='none';
-   document.getElementById('yonetim').style.display='block';
-   await listele();
-  }else{
-   document.getElementById('giris').style.display='block';
-   document.getElementById('yonetim').style.display='none';
-  }
- }catch(error){
-  durum('Kontrol hatası: '+error.message);
- }
-}
-
-window.girisYap = async function(){
- const email=document.getElementById('email').value.trim();
- const sifre=document.getElementById('sifre').value;
-
- if(!email || !sifre){
-  durum('E-posta ve şifreni gir.');
-  return;
- }
-
- const buton=document.getElementById('girisButon');
- buton.disabled=true;
- durum('Giriş yapılıyor...');
-
- const {error}=await db.auth.signInWithPassword({email,password:sifre});
- buton.disabled=false;
-
- if(error){
-  durum('Giriş başarısız: '+error.message);
-  return;
- }
-
- try{
-  if(!await adminKontrol()){
-   await db.auth.signOut();
-   durum('Bu hesap yönetici olarak yetkilendirilmemiş.');
-   return;
-  }
-
-  document.getElementById('giris').style.display='none';
-  document.getElementById('yonetim').style.display='block';
-  durum('Yönetici girişi başarılı!');
-  await listele();
- }catch(error){
-  durum('Yetki kontrolü başarısız: '+error.message);
- }
-};
-
-window.cikisYap=async function(){
- await db.auth.signOut();
- document.getElementById('yonetim').style.display='none';
- document.getElementById('giris').style.display='block';
- formSifirla();
- durum('Güvenli çıkış yapıldı.');
-};
-
-async function listele(){
- const {data,error}=await db
- .from('menu_items')
- .select('*')
- .order('created_at',{ascending:false});
-
- if(error){
-  durum('Menü yüklenemedi: '+error.message);
-  return;
- }
-
- urunler=data || [];
- goster();
+function metin(deger){
+ return deger??'';
 }
 
 function kartOlustur(u){
- const kart=document.createElement('div');
+ const kart=document.createElement('article');
  kart.className='card';
 
- const img=document.createElement('img');
- img.src=u.photo_url || '';
- img.alt=u.name;
- kart.appendChild(img);
+ if(u.photo_url){
+  const img=document.createElement('img');
+  img.src=u.photo_url;
+  img.alt=u.name;
+  img.loading='lazy';
+  kart.appendChild(img);
+ }
+
+ const icerik=document.createElement('div');
+ icerik.className='card-content';
 
  const baslik=document.createElement('h3');
- baslik.textContent=u.name;
- kart.appendChild(baslik);
+ baslik.textContent=metin(u.name);
+ icerik.appendChild(baslik);
 
- const sehir=document.createElement('p');
- sehir.textContent=u.province || '';
- kart.appendChild(sehir);
+ if(u.province){
+  const il=document.createElement('small');
+  il.textContent=u.province;
+  icerik.appendChild(il);
+ }
 
  const aciklama=document.createElement('p');
- aciklama.textContent=u.description || '';
- kart.appendChild(aciklama);
+ aciklama.textContent=metin(u.description);
+ icerik.appendChild(aciklama);
 
- const fiyat=document.createElement('p');
+ const fiyat=document.createElement('div');
  fiyat.className='price';
  fiyat.textContent=Number(u.price).toLocaleString('tr-TR')+' TL';
- kart.appendChild(fiyat);
+ icerik.appendChild(fiyat);
 
+ kart.appendChild(icerik);
  return kart;
 }
-function goster(){
- const yemekler=document.getElementById('yemekler');
- const icecekler=document.getElementById('icecekler');
- const tatlilar=document.getElementById('tatliListesi');
- const liste=document.getElementById('liste');
 
- yemekler.replaceChildren();
- icecekler.replaceChildren();
- tatlilar.replaceChildren();
+function goster(){
+ const hedefler={
+  'Yemek':'yemekListesi',
+  'Tatlı':'tatliListesi',
+  'Sıcak İçecek':'sicakListesi',
+  'Soğuk İçecek':'sogukListesi'
+ };
+
+ Object.values(hedefler).forEach(id=>el(id).replaceChildren());
+
+ urunler.forEach(u=>{
+  const hedef=hedefler[u.category]||hedefler['Yemek'];
+  el(hedef).appendChild(kartOlustur(u));
+ });
+}
+
+async function listele(){
+ const {data,error}=await db
+  .from('menu_items')
+  .select('*')
+  .order('created_at',{ascending:false});
+
+ if(error){
+  console.error(error);
+  el('durum').textContent='Menü yüklenemedi: '+error.message;
+  return;
+ }
+
+ urunler=data||[];
+ goster();
+ if(kullanici) yoneticiListele();
+}
+
+async function giris(){
+ const email=el('email').value.trim();
+ const sifre=el('sifre').value;
+
+ if(!email||!sifre){
+  alert('E-posta ve şifreyi girin.');
+  return;
+ }
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email,
+  password:sifre
+ });
+
+ if(error){
+  alert('Giriş yapılamadı: '+error.message);
+  return;
+ }
+
+ const {data:admin,error:adminError}=await db
+  .from('admins')
+  .select('user_id')
+  .eq('user_id',data.user.id)
+  .maybeSingle();
+
+ if(adminError||!admin){
+  await db.auth.signOut();
+  alert('Bu hesap yönetici yetkisine sahip değil.');
+  return;
+ }
+
+ kullanici=data.user;
+ panelAc();
+}
+
+function panelAc(){
+ el('girisBolumu').classList.add('hidden');
+ el('panel').classList.remove('hidden');
+ listele();
+}
+
+async function cikis(){
+ await db.auth.signOut();
+ kullanici=null;
+ el('panel').classList.add('hidden');
+ el('girisBolumu').classList.remove('hidden');
+}
+
+function formTemizle(){
+ duzenlenenId=null;
+ el('urunAdi').value='';
+ el('il').value='';
+ el('kategori').value='Yemek';
+ el('fiyat').value='';
+ el('aciklama').value='';
+ el('fotograf').value='';
+ el('durum').textContent='';
+}
+
+async function kaydet(){
+ if(!kullanici){
+  alert('Önce yönetici girişi yapın.');
+  return;
+ }
+
+ const name=el('urunAdi').value.trim();
+ const category=el('kategori').value;
+ const price=Number(el('fiyat').value);
+
+ if(!name||!Number.isFinite(price)||price<0){
+  alert('Ürün adını ve geçerli fiyatı girin.');
+  return;
+ }
+
+ el('durum').textContent='Kaydediliyor...';
+
+ const eski=urunler.find(u=>u.id===duzenlenenId);
+ let photo_url=eski?.photo_url||null;
+ const dosya=el('fotograf').files[0];
+
+ if(dosya){
+  const uzanti=dosya.name.split('.').pop().toLowerCase();
+  const yol=crypto.randomUUID()+'.'+uzanti;
+
+  const {error:uploadError}=await db.storage
+   .from('menu-photos')
+   .upload(yol,dosya,{upsert:false});
+
+  if(uploadError){
+   el('durum').textContent='Fotoğraf yüklenemedi: '+uploadError.message;
+   return;
+  }
+
+  const {data:urlData}=db.storage
+   .from('menu-photos')
+   .getPublicUrl(yol);
+
+  photo_url=urlData.publicUrl;
+ }
+
+ const urun={
+  name,
+  province:el('il').value.trim()||null,
+  category,
+  price,
+  description:el('aciklama').value.trim(),
+  photo_url
+ };
+
+ let sonuc;
+
+ if(duzenlenenId){
+  sonuc=await db.from('menu_items')
+   .update(urun)
+   .eq('id',duzenlenenId);
+ }else{
+  sonuc=await db.from('menu_items').insert(urun);
+ }
+
+ if(sonuc.error){
+  el('durum').textContent='Kayıt hatası: '+sonuc.error.message;
+  return;
+ }
+
+ el('durum').textContent='Ürün başarıyla kaydedildi!';
+ formTemizle();
+ await listele();
+}
+
+function yoneticiListele(){
+ const liste=el('yoneticiListe');
  liste.replaceChildren();
 
  urunler.forEach(u=>{
-  const kart=kartOlustur(u);
-
-  if(u.category==='İçecek'){
-   icecekler.appendChild(kart);
-  }else if(u.category==='Tatlı'){
-   tatlilar.appendChild(kart);
-  }else{
-   yemekler.appendChild(kart);
-  }
-
   const satir=document.createElement('div');
-  satir.className='yonetici-urun';
+  satir.className='yoneticikart';
 
   const yazi=document.createElement('span');
-  yazi.textContent=u.name+' - '+u.price+' TL ';
+  yazi.textContent=u.name+' - '+u.price+' TL';
   satir.appendChild(yazi);
 
-  const duzenle=document.createElement('button');
-  duzenle.textContent='Düzenle';
-  duzenle.onclick=()=>duzenle(u.id);
-  satir.appendChild(duzenle);
+  const duzenleButonu=document.createElement('button');
+  duzenleButonu.textContent='Düzenle';
+  duzenleButonu.onclick=()=>urunDuzenle(u.id);
+  satir.appendChild(duzenleButonu);
 
-  const silButon=document.createElement('button');
-  silButon.textContent='Sil';
-  silButon.onclick=()=>sil(u.id);
-  satir.appendChild(silButon);
+  const silButonu=document.createElement('button');
+  silButonu.textContent='Sil';
+  silButonu.onclick=()=>urunSil(u.id);
+  satir.appendChild(silButonu);
 
   liste.appendChild(satir);
  });
 }
 
-window.urunEkle=async function(){
- try{
-  if(!await adminKontrol()){
-   durum('Yönetici yetkin bulunamadı.');
-   return;
-  }
-
-  const ad=document.getElementById('ad').value.trim();
-  const sehir=document.getElementById('sehir').value;
-  const kategori=document.getElementById('kategori').value;
-  const fiyat=document.getElementById('fiyat').value;
-  const aciklama=document.getElementById('aciklama').value.trim();
-  const dosya=document.getElementById('foto').files[0];
-
-  if(!ad || !sehir || !fiyat || Number(fiyat)<0){
-   durum('Ürün adı, şehir ve geçerli fiyat gerekli.');
-   return;
-  }
-
-  if(!duzenlenenId && !dosya){
-   durum('Yeni ürün için fotoğraf seçmelisin.');
-   return;
-  }
-
-  if(dosya && !dosya.type.startsWith('image/')){
-   durum('Lütfen bir fotoğraf dosyası seç.');
-   return;
-  }
-
-  const buton=document.getElementById('kaydetButon');
-  buton.disabled=true;
-  durum('Ürün kaydediliyor...');
-
-  let photo_url=null;
-
-  if(dosya){
-   const uzanti=dosya.name.split('.').pop().replace(/[^a-zA-Z0-9]/g,'');
-   const yol=crypto.randomUUID()+'.'+uzanti;
-
-   const {error:uploadError}=await db.storage
-    .from('menu-photos')
-    .upload(yol,dosya,{upsert:false});
-
-   if(uploadError) throw uploadError;
-
-   const {data}=db.storage.from('menu-photos').getPublicUrl(yol);
-   photo_url=data.publicUrl;
-  }
-
-  const urun={
-   name:ad,
-   province:sehir,
-   category:kategori,
-   price:Number(fiyat),
-   description:aciklama
-  };
-
-  if(photo_url) urun.photo_url=photo_url;
-
-  let sonuc;
-
-  if(duzenlenenId){
-   sonuc=await db.from('menu_items')
-    .update(urun).eq('id',duzenlenenId);
-  }else{
-   sonuc=await db.from('menu_items').insert(urun);
-  }
-
-  if(sonuc.error) throw sonuc.error;
-
-  durum('Ürün başarıyla kaydedildi!');
-  formSifirla();
-  await listele();
-
- }catch(error){
-  durum('İşlem başarısız: '+error.message);
- }finally{
-  document.getElementById('kaydetButon').disabled=false;
- }
-};
-
-window.duzenle=function(id){
+function urunDuzenle(id){
  const u=urunler.find(x=>x.id===id);
  if(!u)return;
 
  duzenlenenId=id;
- document.getElementById('ad').value=u.name;
- document.getElementById('sehir').value=u.province || '';
- document.getElementById('kategori').value=u.category;
- document.getElementById('fiyat').value=u.price;
- document.getElementById('aciklama').value=u.description || '';
- document.getElementById('formBaslik').textContent='Ürünü düzenle';
- document.getElementById('kaydetButon').textContent='Değişiklikleri Kaydet';
- document.getElementById('vazgecButon').style.display='inline-block';
- document.getElementById('foto').required=false;
- document.getElementById('admin').scrollIntoView({behavior:'smooth'});
- durum('Yeni fotoğraf seçmezsen mevcut fotoğraf korunur.');
-};
+ el('urunAdi').value=u.name;
+ el('il').value=u.province||'';
+ el('kategori').value=u.category;
+ el('fiyat').value=u.price;
+ el('aciklama').value=u.description||'';
+ el('fotograf').value='';
+ el('durum').textContent='Düzenleme modundasınız. Yeni fotoğraf seçmezseniz mevcut fotoğraf korunur.';
+ el('urunAdi').focus();
+}
 
-window.formSifirla=function(){
- duzenlenenId=null;
- document.getElementById('ad').value='';
- document.getElementById('sehir').value='';
- document.getElementById('kategori').value='Yemek';
- document.getElementById('fiyat').value='';
- document.getElementById('aciklama').value='';
- document.getElementById('foto').value='';
- document.getElementById('formBaslik').textContent='Yeni ürün ekle';
- document.getElementById('kaydetButon').textContent='Ürünü Ekle';
- document.getElementById('vazgecButon').style.display='none';
-};
+async function urunSil(id){
+ if(!confirm('Bu ürünü silmek istediğinize emin misiniz?'))return;
 
-window.sil=async function(id){
- if(!confirm('Bu ürünü silmek istediğine emin misin?'))return;
+ const {error}=await db.from('menu_items').delete().eq('id',id);
 
- try{
-  if(!await adminKontrol())throw new Error('Yönetici yetkisi bulunamadı.');
-
-  const {error}=await db.from('menu_items').delete().eq('id',id);
-  if(error)throw error;
-
-  durum('Ürün silindi.');
-  await listele();
- }catch(error){
-  durum('Silme işlemi başarısız: '+error.message);
+ if(error){
+  alert('Silinemedi: '+error.message);
+  return;
  }
-};
 
-await listele();
-await panelDurumu();
+ if(duzenlenenId===id)formTemizle();
+ await listele();
+}
+
+window.giris=giris;
+window.cikis=cikis;
+window.kaydet=kaydet;
+window.formTemizle=formTemizle;
+window.urunDuzenle=urunDuzenle;
+window.urunSil=urunSil;
+
+const {data:{session}}=await db.auth.getSession();
+
+if(session){
+ const {data:admin}=await db.from('admins')
+  .select('user_id')
+  .eq('user_id',session.user.id)
+  .maybeSingle();
+
+ if(admin){
+  kullanici=session.user;
+  panelAc();
+ }else{
+  await db.auth.signOut();
+  await listele();
+ }
+}else{
+ await listele();
+}
 </script>
 </body>
 </html>
