@@ -38,6 +38,7 @@ footer{text-align:center;background:#4a2d1c;color:#f5d99a;padding:25px}
 <a href="#anasayfa">Ana Sayfa</a>
 <a href="#menu">Menümüz</a>
 <a href="#icecek">İçecekler</a>
+<a href="#tatlilar">Tatlılarımız</a>
 <a href="#admin" onclick="panelAc(event)">Yönetici</a>
 </nav>
 
@@ -55,6 +56,10 @@ footer{text-align:center;background:#4a2d1c;color:#f5d99a;padding:25px}
 <section class="menu" id="icecek">
 <h2>İçeceklerimiz</h2>
 <div class="cards" id="icecekler"></div>
+</section>
+ <section class="menu" id="tatlilar">
+<h2>Tatlılarımız</h2>
+<div class="cards" id="tatliListesi"></div>
 </section>
 
 <section id="admin">
@@ -271,23 +276,28 @@ function kartOlustur(u){
 
  return kart;
 }
-
 function goster(){
  const yemekler=document.getElementById('yemekler');
  const icecekler=document.getElementById('icecekler');
+ const tatlilar=document.getElementById('tatliListesi');
  const liste=document.getElementById('liste');
 
  yemekler.replaceChildren();
  icecekler.replaceChildren();
+ tatlilar.replaceChildren();
  liste.replaceChildren();
 
  urunler.forEach(u=>{
   const kart=kartOlustur(u);
-  if(u.category==='İçecek') icecekler.appendChild(kart);
-  else yemekler.appendChild(kart);
- });
 
- urunler.forEach(u=>{
+  if(u.category==='İçecek'){
+   icecekler.appendChild(kart);
+  }else if(u.category==='Tatlı'){
+   tatlilar.appendChild(kart);
+  }else{
+   yemekler.appendChild(kart);
+  }
+
   const satir=document.createElement('div');
   satir.className='yonetici-urun';
 
