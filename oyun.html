@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güloğlu Konağı | Hafıza Oyunu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f0df;color:#382419;font-family:Arial,sans-serif;text-align:center}
+header{background:#382419;color:#fffaf0;padding:22px}
+h1{color:#e5bd75;margin:0}
+header a{color:#fffaf0;display:inline-block;margin-top:12px}
+main{padding:22px 12px}
+.stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-weight:bold;margin:20px}
+button{background:#9b6537;color:white;border:0;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer}
+#board{max-width:620px;margin:25px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{height:130px;background:#fffaf0;border:2px solid #c49a52;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:38px;box-shadow:0 3px 8px #38241922}
+.card img{width:100%;height:100%;object-fit:cover}
+.card.open,.card.matched{background:#ead5ad}
+.card.matched{border-color:#56834d;cursor:default}
+#message{font-size:19px;font-weight:bold;margin:20px}
+#status{margin:15px;color:#76502d}
+@media(max-width:450px){#board{gap:7px}.card{height:90px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 Güloğlu Konağı</h1>
+<p>Lezzetleri eşleştir, hafızanı test et!</p>
+<a href="index.html">← Ana Menüye Dön</a>
+</header>
+
+<main>
+<h2>Hafıza Oyunu</h2>
+<p>Aynı yiyeceklerin fotoğraflarını eşleştir!</p>
+
+<div class="stats">
+<span>Hamle: <span id="moves">0</span></span>
+<span>Süre: <span id="time">0</span> sn</span>
+<span>Eşleşme: <span id="pairs">0/6</span></span>
+</div>
+
+<button id="restart">🔄 Yeni Oyun</button>
+<p id="status">Menü hazırlanıyor...</p>
+<div id="board"></div>
+<div id="message"></div>
+</main>
+
+<script>
+const SUPABASE_URL="https://nmkzkcevhurhecibnqvl.supabase.co";
+const SUPABASE_KEY="sb_publishable_jfeb-b6NzFidC0MDVcY3Wg_EuZK7189";
+
+let items=[];
+let first=null,second=null,locked=false;
+let moves=0,pairs=0,seconds=0,timer=null,started=false;
+
+const board=document.getElementById("board");
+const statusText=document.getElementById("status");
+
+function shuffle(arr){
+ return [...arr].sort(()=>Math.random()-.5);
+}
+
+async function getProducts(){
+ const response=await fetch(
+  SUPABASE_URL+"/rest/v1/menu_items?select=id,name,photo_url&limit=1000",
+  {headers:{
+   apikey:SUPABASE_KEY,
+   Authorization:"Bearer "+SUPABASE_KEY
+  }}
+ );
+ if(!response.ok) throw new Error("Ürünler alınamadı.");
+ return await response.json();
+}
+
+async function findImage(name){
+ try{
+  const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+
+   encodeURIComponent(name+" food")+
+   "&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=350&format=json&origin=*";
+
+  const response=await fetch(url);
+  const data=await response.json();
+  const pages=data.query?.pages;
+  if(!pages) return null;
+
+  const page=Object.values(pages)[0];
+  return page.imageinfo?.[0]?.thumburl || page.imageinfo?.[0]?.url || null;
+ }catch(e){
+  return null;
+ }
+}
+
+function makeCard(item,image){
+ const card=document.createElement("div");
+ card.className="card";
+ card.dataset.name=item.name;
+ card.dataset.image=image;
+ card.textContent="❔";
+ card.onclick=()=>flip(card);
+ return card;
+}
+
+function showCard(card){
+ card.innerHTML="";
+ if(card.dataset.image){
+  const img=document.createElement("img");
+  img.src=card.dataset.image;
+  img.alt=card.dataset.name;
+  img.onerror=()=>{
+   card.innerHTML="🍽️";
+  };
+  card.appendChild(img);
+ }else{
+  card.textContent="🍽️";
+ }
+ card.classList.add("open");
+}
+
+function flip(card){
+ if(locked || card.classList.contains("open") ||
+ card.classList.contains("matched")) return;
+
+ if(!started){
+  started=true;
+  timer=setInterval(()=>{
+   seconds++;
+   document.getElementById("time").textContent=seconds;
+  },1000);
+ }
+
+ showCard(card);
+
+ if(!first){
+  first=card;
+  return;
+ }
+
+ second=card;
+ moves++;
+ document.getElementById("moves").textContent=moves;
+
+ if(first.dataset.name===second.dataset.name){
+  first.classList.add("matched");
+  second.classList.add("matched");
+  first=null;
+  second=null;
+  pairs++;
+  document.getElementById("pairs").textContent=pairs+"/6";
+
+  if(pairs===6){
+   clearInterval(timer);
+   document.getElementById("message").textContent=
+    "🎉 Tebrikler! Bütün lezzetleri buldun!";
+   statusText.textContent="Harika bir oyun tamamladın!";
+  }
+ }else{
+  locked=true;
+  setTimeout(()=>{
+   first.textContent="❔";
+   second.textContent="❔";
+   first.classList.remove("open");
+   second.classList.remove("open");
+   first=null;
+   second=null;
+   locked=false;
+  },1000);
+ }
+}
+
+async function restart(){
+ clearInterval(timer);
+ timer=null;
+ first=null;
+ second=null;
+ locked=false;
+ moves=0;
+ pairs=0;
+ seconds=0;
+ started=false;
+
+ document.getElementById("moves").textContent="0";
+ document.getElementById("time").textContent="0";
+ document.getElementById("pairs").textContent="0/6";
+ document.getElementById("message").textContent="";
+ board.innerHTML="";
+ statusText.textContent="Ürünler ve fotoğraflar hazırlanıyor...";
+
+ try{
+  if(!items.length) items=await getProducts();
+  if(items.length<6) throw new Error("Yeterli ürün bulunamadı.");
+
+  const selected=shuffle(items).slice(0,6);
+
+  const prepared=await Promise.all(selected.map(async item=>{
+   let image=item.photo_url;
+   if(!image) image=await findImage(item.name);
+   return {item,image};
+  }));
+
+  const cards=shuffle([...prepared,...prepared]);
+
+  cards.forEach(({item,image})=>{
+   board.appendChild(makeCard(item,image));
+  });
+
+  const found=prepared.filter(x=>x.image).length;
+  statusText.textContent=
+   "257 ürün arasından seçilen 6 ürün hazır. Fotoğraf bulunan ürün: "+found+"/6";
+ }catch(error){
+  statusText.textContent="Ürünler yüklenemedi. Sayfayı yenileyip tekrar dene.";
+ }
+}
+
+document.getElementById("restart").onclick=restart;
+restart();
+</script>
+</body>
+</html>
