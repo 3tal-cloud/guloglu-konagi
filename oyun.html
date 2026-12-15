@@ -5,178 +5,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Güloğlu Konağı | Yemek Tahmini</title>
-
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- background:#f8f0df;
- color:#382419;
- font-family:Arial,sans-serif;
- text-align:center;
+ margin:0;background:#f8f0df;color:#382419;
+ font-family:Arial,sans-serif;text-align:center;
 }
-
-header{
- background:#382419;
- color:#fffaf0;
- padding:22px;
-}
-
+header{background:#382419;color:#fffaf0;padding:22px}
 h1{color:#e5bd75;margin:0}
-
-header a{
- color:#fffaf0;
- display:inline-block;
- margin-top:12px;
-}
-
-main{
- padding:25px 14px;
- max-width:700px;
- margin:auto;
-}
-
+header a{color:#fffaf0;display:inline-block;margin-top:12px}
+main{padding:25px 14px;max-width:700px;margin:auto}
 .game{
- background:#fffaf0;
- border:2px solid #c49a52;
- border-radius:18px;
- padding:25px 18px;
+ background:#fffaf0;border:2px solid #c49a52;
+ border-radius:18px;padding:25px 18px;
  box-shadow:0 5px 18px #38241918;
 }
-
 .stats{
- display:flex;
- justify-content:center;
- gap:12px;
- flex-wrap:wrap;
- margin:20px 0;
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin:20px 0;
 }
-
-.stat{
- background:#f1e3c9;
- padding:12px 18px;
- border-radius:12px;
+.stat{background:#f1e3c9;padding:12px 18px;border-radius:12px;font-weight:bold}
+button{font-family:Arial,sans-serif;cursor:pointer}
+.answer{
+ background:#fff;color:#382419;border:2px solid #c49a52;
+ border-radius:12px;padding:16px 8px;font-size:16px;
  font-weight:bold;
 }
-
-button{
- font-family:Arial,sans-serif;
- cursor:pointer;
-}
-
+.answer:hover:not(:disabled){background:#f1e3c9}
+.answer:disabled{cursor:default;opacity:1}
+.answer.correct{background:#d8ead2;border-color:#56834d;color:#24532b}
+.answer.wrong{background:#f5d7d2;border-color:#b94b3d;color:#8d261e}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
 .main{
- background:#9b6537;
- color:white;
- border:0;
- border-radius:10px;
- padding:13px 25px;
- font-size:16px;
- font-weight:bold;
- margin:8px;
+ background:#9b6537;color:white;border:0;border-radius:10px;
+ padding:13px 25px;font-size:16px;font-weight:bold;margin:8px;
 }
-
 .main:hover{background:#754923}
-
-#emoji{
- font-size:70px;
- margin:25px 0;
- letter-spacing:8px;
-}
-
-#question{
- font-size:21px;
- font-weight:bold;
- margin:15px 0;
-}
-
-#answerInput{
- width:100%;
- max-width:400px;
- padding:15px;
- border:2px solid #c49a52;
- border-radius:12px;
- font-size:18px;
- text-align:center;
- outline:none;
-}
-
-#answerInput:focus{
- border-color:#9b6537;
-}
-
-#feedback{
- font-weight:bold;
- min-height:25px;
- margin:15px;
-}
-
-#progress{
- height:9px;
- background:#eadcc5;
- border-radius:20px;
- overflow:hidden;
- margin:20px 0;
-}
-
-#progressBar{
- height:100%;
- width:0;
- background:#9b6537;
- transition:width .3s;
-}
-
+#emoji{font-size:65px;margin:25px 0;letter-spacing:8px}
+#question{font-size:21px;font-weight:bold;margin:15px 0}
+#feedback{font-weight:bold;min-height:25px;margin:15px}
+#progress{height:9px;background:#eadcc5;border-radius:20px;overflow:hidden;margin:20px 0}
+#progressBar{height:100%;width:0;background:#9b6537;transition:width .3s}
 .hidden{display:none}
-
-#result{
- font-size:25px;
- font-weight:bold;
- margin:25px 0;
-}
-
+#result{font-size:22px;font-weight:bold;margin:25px 0}
 .sound{
- background:#ead5ad;
- color:#382419;
- border:1px solid #c49a52;
- padding:10px 16px;
- border-radius:10px;
- font-weight:bold;
+ background:#ead5ad;color:#382419;border:1px solid #c49a52;
+ padding:10px 16px;border-radius:10px;font-weight:bold;
 }
-
-body.dark{
- background:#211b17;
- color:#fff1dc;
-}
-
-body.dark .game{
- background:#382b22;
- border-color:#9b7447;
-}
-
-body.dark .stat{
- background:#59422e;
-}
-
-body.dark #answerInput{
- background:#4b392d;
- color:white;
-}
-
-body.dark #progress{
- background:#59422e;
-}
-
-body.dark .sound{
- background:#59422e;
- color:white;
-}
-
+body.dark{background:#211b17;color:#fff1dc}
+body.dark .game{background:#382b22;border-color:#9b7447}
+body.dark .stat{background:#59422e}
+body.dark .answer{background:#4b392d;color:#fff1dc;border-color:#b58a50}
+body.dark .answer.correct{background:#35543a;color:white}
+body.dark .answer.wrong{background:#713b35;color:white}
+body.dark #progress{background:#59422e}
+body.dark .sound{background:#59422e;color:white}
 @media(max-width:450px){
+ .answers{grid-template-columns:1fr}
  #emoji{font-size:55px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -187,7 +76,7 @@ body.dark .sound{
 
 <main>
 <h2>🍕 Yemek Tahmin Oyunu</h2>
-<p>Emojilere bak, yemeğin adını yaz ve puanları topla!</p>
+<p>Emojilere bak, doğru yemeği bul ve puanları topla!</p>
 
 <div class="game">
 
@@ -199,9 +88,7 @@ body.dark .sound{
  <div class="stat">❓ Soru: <span id="number">0/10</span></div>
 </div>
 
-<div id="progress">
- <div id="progressBar"></div>
-</div>
+<div id="progress"><div id="progressBar"></div></div>
 
 <div id="startScreen">
  <div style="font-size:65px;margin:25px">🍔 🍕 🍰</div>
@@ -213,24 +100,9 @@ body.dark .sound{
 <div id="gameScreen" class="hidden">
  <div id="emoji"></div>
  <div id="question">Bu hangi yemek?</div>
-
- <form id="answerForm">
-  <input
-   id="answerInput"
-   type="text"
-   placeholder="Yemek adını buraya yaz..."
-   autocomplete="off"
-   required
-  >
-  <br>
-  <button class="main" type="submit">Cevabı Kontrol Et</button>
- </form>
-
+ <div class="answers" id="answers"></div>
  <div id="feedback"></div>
-
- <button class="main hidden" id="nextButton" onclick="nextQuestion()">
- Sonraki Soru →
- </button>
+ <button class="main hidden" id="nextButton" onclick="nextQuestion()">Sonraki Soru →</button>
 </div>
 
 <div id="endScreen" class="hidden">
@@ -246,31 +118,27 @@ body.dark .sound{
 
 <script>
 const questions=[
- {emoji:"🍞 🧀 🍅",answer:"pizza",aliases:["pizza"]},
- {emoji:"🥩 🌯 🥬",answer:"döner",aliases:["doner","döner"]},
- {emoji:"🍆 🥩 🍅",answer:"karnıyarık",aliases:["karniyarik","karnıyarık"]},
- {emoji:"🥟 🥣 🧈",answer:"mantı",aliases:["manti","mantı"]},
- {emoji:"🥩 🍚 🧈",answer:"pilav üstü et",aliases:["pilav üstü et","pilav ustu et"]},
- {emoji:"🥚 🍅 🌶️",answer:"menemen",aliases:["menemen"]},
- {emoji:"🥬 🍋 🫒",answer:"yaprak sarma",aliases:["yaprak sarma","sarma"]},
- {emoji:"🍞 🥩 🧅",answer:"köfte ekmek",aliases:["köfte ekmek","kofte ekmek"]},
- {emoji:"🍫 🍰 🍓",answer:"çikolatalı pasta",aliases:["çikolatalı pasta","cikolatali pasta"]},
- {emoji:"🥛 🍚 🍮",answer:"sütlaç",aliases:["sütlaç","sutlac"]},
- {emoji:"🧀 🥐 🥚",answer:"börek",aliases:["börek","borek"]},
- {emoji:"🍖 🔥 🍢",answer:"şiş kebap",aliases:["şiş kebap","sis kebap"]},
- {emoji:"🥙 🥩 🌶️",answer:"tantuni",aliases:["tantuni"]},
- {emoji:"🍯 🥜 🥮",answer:"baklava",aliases:["baklava"]},
- {emoji:"🍞 🥩 🧀",answer:"hamburger",aliases:["hamburger"]}
+ {emoji:"🍞 🧀 🍅",answer:"Pizza",options:["Pizza","Tost","Hamburger","Lahmacun"]},
+ {emoji:"🥩 🌯 🥬",answer:"Döner",options:["Köfte","Döner","Mantı","Pide"]},
+ {emoji:"🍆 🥩 🍅",answer:"Karnıyarık",options:["İmam Bayıldı","Musakka","Karnıyarık","Menemen"]},
+ {emoji:"🥟 🥣 🧈",answer:"Mantı",options:["Mantı","Makarna","Çorba","Börek"]},
+ {emoji:"🥩 🍚 🧈",answer:"Pilav üstü et",options:["Kebap","Pilav üstü et","Lahmacun","Tantuni"]},
+ {emoji:"🥚 🍅 🌶️",answer:"Menemen",options:["Omlet","Menemen","Sucuklu yumurta","Kısır"]},
+ {emoji:"🥬 🍋 🫒",answer:"Yaprak sarma",options:["Dolma","Yaprak sarma","Salata","Börek"]},
+ {emoji:"🍞 🥩 🧅",answer:"Köfte ekmek",options:["Döner","Köfte ekmek","Hamburger","Tantuni"]},
+ {emoji:"🍫 🍰 🍓",answer:"Çikolatalı pasta",options:["Sütlaç","Baklava","Çikolatalı pasta","Künefe"]},
+ {emoji:"🥛 🍚 🍮",answer:"Sütlaç",options:["Kazandibi","Sütlaç","Profiterol","Muhallebi"]},
+ {emoji:"🧀 🥐 🥚",answer:"Börek",options:["Börek","Pizza","Gözleme","Poğaça"]},
+ {emoji:"🍖 🔥 🍢",answer:"Şiş kebap",options:["İskender","Şiş kebap","Köfte","Döner"]},
+ {emoji:"🥙 🥩 🌶️",answer:"Tantuni",options:["Tantuni","Lahmacun","Dürüm","Döner"]},
+ {emoji:"🍯 🥜 🥮",answer:"Baklava",options:["Revani","Baklava","Künefe","Şekerpare"]},
+ {emoji:"🍞 🥩 🧀",answer:"Hamburger",options:["Tost","Hamburger","Sandviç","Pizza"]}
 ];
 
 let gameQuestions=[];
-let current=0;
-let score=0;
-let time=15;
-let timer=null;
-let answered=false;
-let audioCtx=null;
-let soundEnabled=true;
+let current=0,score=0,time=15;
+let timer=null,answered=false;
+let audioCtx=null,soundEnabled=true;
 
 const $=id=>document.getElementById(id);
 
@@ -278,33 +146,28 @@ function shuffle(array){
  return [...array].sort(()=>Math.random()-.5);
 }
 
-function playTone(freq,duration,type="sine",volume=.08,delay=0){
+function initAudio(){
+ if(!audioCtx){
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ }
+ if(audioCtx.state==="suspended")audioCtx.resume();
+}
+
+function playTone(freq,duration,type="sine",volume=0.08,delay=0){
  if(!soundEnabled)return;
-
- try{
-  if(!audioCtx){
-   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  }
-
-  if(audioCtx.state==="suspended")audioCtx.resume();
-
-  const osc=audioCtx.createOscillator();
-  const gain=audioCtx.createGain();
-  const now=audioCtx.currentTime+delay;
-
-  osc.type=type;
-  osc.frequency.value=freq;
-
-  gain.gain.setValueAtTime(.001,now);
-  gain.gain.linearRampToValueAtTime(volume,now+.025);
-  gain.gain.exponentialRampToValueAtTime(.001,now+duration);
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start(now);
-  osc.stop(now+duration+.05);
- }catch(e){}
+ initAudio();
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ const now=audioCtx.currentTime+delay;
+ osc.type=type;
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(0.001,now);
+ gain.gain.linearRampToValueAtTime(volume,now+0.025);
+ gain.gain.exponentialRampToValueAtTime(0.001,now+duration);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start(now);
+ osc.stop(now+duration+0.05);
 }
 
 function correctSound(){
@@ -325,44 +188,40 @@ function toggleSound(){
 
 function startGame(){
  clearInterval(timer);
-
  gameQuestions=shuffle(questions).slice(0,10);
  current=0;
  score=0;
-
  $("score").textContent=score;
  $("startScreen").classList.add("hidden");
  $("endScreen").classList.add("hidden");
  $("gameScreen").classList.remove("hidden");
-
  showQuestion();
 }
 
 function showQuestion(){
  clearInterval(timer);
-
  answered=false;
  time=15;
-
  const q=gameQuestions[current];
-
  $("emoji").textContent=q.emoji;
  $("number").textContent=(current+1)+"/10";
  $("time").textContent=time;
  $("feedback").textContent="";
  $("nextButton").classList.add("hidden");
  $("progressBar").style.width=(current/10*100)+"%";
+ $("answers").innerHTML="";
 
- $("answerInput").value="";
- $("answerInput").disabled=false;
- $("answerForm").querySelector("button").disabled=false;
-
- $("answerInput").focus();
+ shuffle(q.options).forEach(option=>{
+  const button=document.createElement("button");
+  button.className="answer";
+  button.textContent=option;
+  button.onclick=()=>chooseAnswer(button,option);
+  $("answers").appendChild(button);
+ });
 
  timer=setInterval(()=>{
   time--;
   $("time").textContent=time;
-
   if(time<=0){
    clearInterval(timer);
    timeUp();
@@ -370,94 +229,65 @@ function showQuestion(){
  },1000);
 }
 
-function normalize(text){
- return text
-  .toLocaleLowerCase("tr-TR")
-  .trim()
-  .replace(/\s+/g," ");
+function revealCorrect(){
+ const answer=gameQuestions[current].answer;
+ document.querySelectorAll(".answer").forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===answer)b.classList.add("correct");
+ });
 }
 
-$("answerForm").addEventListener("submit",function(e){
- e.preventDefault();
-
+function chooseAnswer(button,option){
  if(answered)return;
-
- const value=normalize($("answerInput").value);
-
- if(!value)return;
-
  answered=true;
  clearInterval(timer);
-
  const q=gameQuestions[current];
+ revealCorrect();
 
- if(q.aliases.some(a=>normalize(a)===value)){
+ if(option===q.answer){
   score+=10;
   $("score").textContent=score;
   $("feedback").textContent="🎉 Harika! Doğru cevap!";
-  $("feedback").style.color="#398344";
   correctSound();
  }else{
-  $("feedback").textContent="🙂 Yanlış cevap! Doğrusu: "+q.answer;
-  $("feedback").style.color="#b94b3d";
+  button.classList.add("wrong");
+  $("feedback").textContent="🙂 Doğru cevap: "+q.answer;
   wrongSound();
  }
 
- finishAnswer();
-});
+ $("nextButton").classList.remove("hidden");
+ $("nextButton").textContent=current===9?"🏆 Sonuçları Gör":"Sonraki Soru →";
+}
 
 function timeUp(){
  if(answered)return;
-
  answered=true;
  wrongSound();
-
+ revealCorrect();
  $("feedback").textContent="⏰ Süre doldu! Cevap: "+gameQuestions[current].answer;
- $("feedback").style.color="#b94b3d";
-
- finishAnswer();
-}
-
-function finishAnswer(){
- $("answerInput").disabled=true;
- $("answerForm").querySelector("button").disabled=true;
-
  $("nextButton").classList.remove("hidden");
  $("nextButton").textContent=current===9?"🏆 Sonuçları Gör":"Sonraki Soru →";
 }
 
 function nextQuestion(){
  if(!answered)return;
-
  current++;
-
- if(current>=10){
-  endGame();
- }else{
-  showQuestion();
- }
+ if(current>=10)endGame();
+ else showQuestion();
 }
 
 function endGame(){
  clearInterval(timer);
-
  $("gameScreen").classList.add("hidden");
  $("endScreen").classList.remove("hidden");
  $("progressBar").style.width="100%";
-
  $("result").textContent=score+"/100 puan";
 
- if(score===100){
-  $("resultMessage").textContent="Mükemmel! Tam bir yemek uzmanısın! 🏆";
- }else if(score>=70){
-  $("resultMessage").textContent="Çok iyi! Lezzetleri iyi tanıyorsun! 👏";
- }else if(score>=40){
-  $("resultMessage").textContent="Güzel gidiyorsun! Biraz daha pratik yap! 😎";
- }else{
-  $("resultMessage").textContent="Bir tur daha dene, bu sefer daha yüksek puan alabilirsin! 💪";
- }
+ if(score===100)$("resultMessage").textContent="Mükemmel! Tam bir yemek uzmanısın! 🏆";
+ else if(score>=70)$("resultMessage").textContent="Çok iyi! Lezzetleri iyi tanıyorsun! 👏";
+ else if(score>=40)$("resultMessage").textContent="Güzel gidiyorsun! Biraz daha pratik yap! 😎";
+ else $("resultMessage").textContent="Bir tur daha dene, bu sefer daha yüksek puan alabilirsin! 💪";
 }
 </script>
-
 </body>
 </html>
