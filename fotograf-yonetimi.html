@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güloğlu Konağı | Fotoğraf Yönetimi</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f0df;color:#382419;font-family:Arial,sans-serif}
+header{background:#382419;color:white;padding:22px;text-align:center}
+main{max-width:1100px;margin:25px auto;padding:15px}
+.panel{background:white;padding:20px;border-radius:14px;margin-bottom:18px}
+input,button{padding:12px;border-radius:8px;border:1px solid #c9b99e;font-size:15px}
+input{width:100%;margin:7px 0}
+button{background:#382419;color:white;cursor:pointer;border:0;margin:5px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#987344}
+#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:18px}
+.result{background:#fffaf0;border:1px solid #e2d4bb;padding:10px;border-radius:12px}
+.result img{width:100%;height:165px;object-fit:cover;border-radius:8px}
+.result p{font-size:13px;line-height:1.4}
+.selected{outline:3px solid #b38b4c}
+#preview{max-width:100%;max-height:320px;display:none;margin:12px auto;border-radius:10px}
+.small{font-size:13px;color:#75634f}
+#status{white-space:pre-wrap;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>🍽️ Güloğlu Konağı</h1>
+<p>Fotoğraf Yönetim Paneli</p>
+</header>
+
+<main>
+<section class="panel" id="loginPanel">
+<h2>Yönetici Girişi</h2>
+<input id="email" type="email" placeholder="Yönetici e-posta adresi">
+<input id="password" type="password" placeholder="Şifre">
+<button onclick="login()">Giriş Yap</button>
+<div id="loginStatus"></div>
+</section>
+
+<section class="panel" id="manager" hidden>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center">
+<h2>Fotoğraf Ekle</h2>
+<button class="secondary" onclick="logout()">Çıkış Yap</button>
+</div>
+
+<p id="counter">Ürünler yükleniyor...</p>
+<label>Fotoğrafı eksik ürün:</label>
+<select id="productSelect" style="width:100%;padding:12px;border-radius:8px" onchange="selectProduct()"></select>
+<p id="productInfo" class="small"></p>
+
+<button onclick="searchCommons()">Wikimedia'da Fotoğraf Ara</button>
+<button class="secondary" onclick="googleSearch()">Google Görseller'de Ara</button>
+
+<div id="status"></div>
+<div id="results"></div>
+
+<div class="panel" id="uploadPanel" hidden>
+<h3>Seçilen Fotoğraf</h3>
+<img id="preview">
+<p id="credit" class="small"></p>
+<button id="uploadButton" onclick="uploadSelected()">Fotoğrafı Supabase'e Kaydet</button>
+</div>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://nmkzkcevhurhecibnqvl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_jfeb-b6NzFidC0MDVcY3Wg_EuZK7189";
+const BUCKET = "menu-photos";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let products = [];
+let currentProduct = null;
+let selectedImage = null;
+
+const $ = id => document.getElementById(id);
+
+function status(message){
+  $("status").textContent = message;
+}
+
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function login(){
+  $("loginStatus").textContent = "Giriş yapılıyor...";
+  const {data,error} = await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if(error){
+    $("loginStatus").textContent = "Giriş başarısız: " + error.message;
+    return;
+  }
+  await checkAdmin(data.user);
+}
+
+async function checkAdmin(user){
+  const {data,error} = await db.from("admins")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error || !data){
+    await db.auth.signOut();
+    $("loginStatus").textContent = "Bu hesap yönetici yetkisine sahip değil.";
+    return;
+  }
+
+  $("loginPanel").hidden = true;
+  $("manager").hidden = false;
+  await loadProducts();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+async function loadProducts(){
+  status("Ürünler yükleniyor...");
+  const {data,error} = await db.from("menu_items")
+    .select("id,name,province,category,photo_url")
+    .order("name");
+
+  if(error){
+    status("Ürünler alınamadı: " + error.message);
+    return;
+  }
+
+  products = data || [];
+  const missing = products.filter(p => !p.photo_url || !p.photo_url.trim());
+
+  $("counter").textContent =
+    "Toplam ürün: " + products.length +
+    " | Fotoğrafı eksik: " + missing.length +
+    " | Fotoğrafı olan: " + (products.length-missing.length);
+
+  $("productSelect").innerHTML = missing.map(p =>
+    `<option value="${safeText(p.id)}">${safeText(p.name)}${p.province ? " — "+safeText(p.province):""}</option>`
+  ).join("");
+
+  if(!missing.length){
+    $("productInfo").textContent = "Bütün ürünlerin fotoğrafı eklenmiş görünüyor!";
+    $("results").innerHTML = "";
+    status("");
+    return;
+  }
+
+  currentProduct = missing[0];
+  $("productSelect").value = currentProduct.id;
+  selectProduct();
+  status("Fotoğrafı eksik ürünler hazır.");
+}
+
+function selectProduct(){
+  const id = $("productSelect").value;
+  currentProduct = products.find(p => p.id === id);
+  selectedImage = null;
+  $("uploadPanel").hidden = true;
+  $("results").innerHTML = "";
+
+  if(!currentProduct) return;
+
+  $("productInfo").textContent =
+    "Ürün: " + currentProduct.name +
+    (currentProduct.province ? " | İl: " + currentProduct.province : "") +
+    " | Kategori: " + currentProduct.category;
+}
+
+function googleSearch(){
+  if(!currentProduct) return;
+  const query = currentProduct.name +
+    (currentProduct.province ? " " + currentProduct.province : "") +
+    " yemek fotoğrafı";
+  window.open(
+    "https://www.google.com/search?tbm=isch&q="+encodeURIComponent(query),
+    "_blank"
+  );
+}
+
+async function searchCommons(){
+  if(!currentProduct) return;
+
+  selectedImage = null;
+  $("uploadPanel").hidden = true;
+  $("results").innerHTML = "";
+  status("Wikimedia Commons'ta aranıyor...");
+
+  const query = currentProduct.name +
+    (currentProduct.province ? " " + currentProduct.province : "");
+
+  const api = "https://commons.wikimedia.org/w/api.php?" +
+    new URLSearchParams({
+      action:"query",
+      generator:"search",
+      gsrsearch:"filetype:bitmap " + query,
+      gsrnamespace:"6",
+      gsrlimit:"12",
+      prop:"imageinfo",
+      iiprop:"url|extmetadata",
+      iiurlwidth:"500",
+      format:"json",
+      origin:"*"
+    });
+
+  try{
+    const response = await fetch(api);
+    if(!response.ok) throw new Error("Arama servisine ulaşılamadı.");
+    const json = await response.json();
+    const pages = Object.values(json.query?.pages || {});
+
+    if(!pages.length){
+      status("Uygun görsel bulunamadı. Google Görseller'i deneyebilirsin.");
+      return;
+    }
+
+    $("results").innerHTML = pages.map((page,index)=>{
+      const info = page.imageinfo?.[0];
+      if(!info?.thumburl || !info?.url) return "";
+
+      const license = info.extmetadata?.LicenseShortName?.value || "Lisans bilgisi kontrol edilmeli";
+      const artist = info.extmetadata?.Artist?.value || "Sanatçı bilgisi belirtilmemiş";
+      const description = info.extmetadata?.ImageDescription?.value || page.title;
+
+      return `
+        <div class="result" id="result-${index}">
+          <img src="${safeText(info.thumburl)}" alt="${safeText(page.title)}">
+          <p><b>${safeText(page.title)}</b></p>
+          <p>Lisans: ${safeText(license)}</p>
+          <p>Kaynak: ${safeText(artist)}</p>
+          <button onclick="chooseImage(${index})">Bu Fotoğrafı Seç</button>
+          <a href="${safeText(info.descriptionurl || info.url)}" target="_blank" rel="noopener">Kaynağı incele</a>
+        </div>`;
+    }).join("");
+
+    window.searchResults = pages.map(page=>page.imageinfo?.[0]).filter(Boolean);
+    status(pages.length + " sonuç bulundu. Fotoğrafın gerçekten doğru yemek olduğundan emin ol.");
+  }catch(error){
+    status("Arama hatası: " + error.message);
+  }
+}
+
+function chooseImage(index){
+  const info = window.searchResults?.[index];
+  if(!info?.url) return;
+
+  selectedImage = {
+    url:info.url,
+    title:info.descriptionurl || info.url,
+    license:info.extmetadata?.LicenseShortName?.value || "Lisansı kontrol edilmeli",
+    artist:info.extmetadata?.Artist?.value || "Belirtilmemiş"
+  };
+
+  $("preview").src = info.thumburl || info.url;
+  $("preview").style.display = "block";
+  $("credit").textContent =
+    "Kaynak: Wikimedia Commons | Lisans: " + selectedImage.license +
+    " | Katkıda bulunan: " + selectedImage.artist;
+
+  $("uploadPanel").hidden = false;
+  document.querySelectorAll(".result").forEach(el=>el.classList.remove("selected"));
+  $("result-"+index)?.classList.add("selected");
+  status("Fotoğraf seçildi. Yüklemeden önce doğru yemek olduğunu kontrol et.");
+}
+
+async function uploadSelected(){
+  if(!currentProduct || !selectedImage) return;
+
+  $("uploadButton").disabled = true;
+  status("Fotoğraf indiriliyor...");
+
+  try{
+    const response = await fetch(selectedImage.url);
+    if(!response.ok) throw new Error("Fotoğraf indirilemedi. Başka bir görsel seç.");
+
+    const blob = await response.blob();
+    if(!blob.type.startsWith("image/")) throw new Error("Seçilen dosya bir görsel değil.");
+
+    const extension = blob.type.includes("png") ? "png" :
+      blob.type.includes("webp") ? "webp" :
+      blob.type.includes("jpeg") ? "jpg" : "img";
+
+    const path = currentProduct.id + "." + extension;
+
+    status("Supabase'e yükleniyor...");
+
+    const {error:uploadError} = await db.storage
+      .from(BUCKET)
+      .upload(path,blob,{
+        contentType:blob.type,
+        upsert:true
+      });
+
+    if(uploadError) throw uploadError;
+
+    const {data:publicData} = db.storage.from(BUCKET).getPublicUrl(path);
+    const publicUrl = publicData.publicUrl;
+
+    const {error:updateError} = await db.from("menu_items")
+      .update({photo_url:publicUrl})
+      .eq("id",currentProduct.id);
+
+    if(updateError) throw updateError;
+
+    status("Fotoğraf başarıyla kaydedildi!");
+    selectedImage = null;
+    $("uploadPanel").hidden = true;
+    await loadProducts();
+
+  }catch(error){
+    status("İşlem tamamlanamadı: " + error.message +
+      "\nSupabase Storage izinlerini ve bucket ayarını kontrol et.");
+  }finally{
+    $("uploadButton").disabled = false;
+  }
+}
+
+db.auth.getSession().then(async ({data})=>{
+  if(data.session?.user) await checkAdmin(data.session.user);
+});
+</script>
+</body>
+</html>
